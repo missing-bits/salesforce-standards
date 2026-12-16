@@ -94,7 +94,7 @@ Design to these per-transaction budgets (Apex Developer Guide —
 | DML statements | 150 | 150 |
 | Rows processed by DML | 10,000 | 10,000 |
 | CPU time | 10,000 ms | 60,000 ms |
-| Heap size | 6 MB | 12 MB |
+| Heap size | 10 MB | 25 MB |
 
 - Use the `Limits` class (`Limits.getQueries()` /
   `Limits.getLimitQueries()`, `Limits.getDmlStatements()` /

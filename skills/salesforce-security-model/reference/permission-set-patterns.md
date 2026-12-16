@@ -30,7 +30,7 @@ this persona needs":
 | Permission set | Grants |
 |---|---|
 | `CaseIntake_Core` | Create/Edit on `Case`; Read on `Account`, `Contact` (enough to look up the requester) |
-| `CaseEscalation` | Edit on `Case.Status`/`Case.Priority` beyond intake defaults; Read on `Escalation_Note__c` |
+| `Case_Escalate` | Edit on `Case.Status`/`Case.Priority` beyond intake defaults; Read on `Escalation_Note__c` |
 
 The distinction from a profile-stuffed bundle (below) is that each of
 these still names one workflow-shaped capability — intake, escalation —

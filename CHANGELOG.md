@@ -16,6 +16,22 @@ Released versions of this plugin, newest first.
 - Conditional markup in `salesforce-lwc` and the Aura-to-LWC checklist
   uses `lwc:if`/`lwc:elseif`/`lwc:else` instead of the legacy
   `if:true`/`if:false`.
+- `salesforce-flow` names an element by its type, then its purpose
+  (`Decision_Is_High_Priority`, `Action_Send_Error_Alert_Email`); the
+  rule had said verb-first while half its examples led with the type.
+- `salesforce-flow` describes bulkification as Salesforce Help does: one
+  interview per record, operations grouped across interviews at the
+  same element, no grouping inside a Loop.
+- `salesforce-apex` lists the per-transaction heap limit as 10 MB
+  synchronous and 25 MB asynchronous, per the Apex Developer Guide.
+- The base-class framework document follows the fork's 2.x source: an
+  abstract base class, a loop count per trigger operation, a `WARN` debug
+  line when it is exceeded, the `BypassTriggerHandlers` permission, and
+  `super(Handler.class)` in place of the removed String constructor.
+- The metadata-driven framework document names the repository's current
+  location, `mitchspano/trigger-actions-framework`.
+- The permission-set decomposition example `CaseEscalation` becomes
+  `Case_Escalate`, matching the `<Object|Area>_<Capability>` rule.
 - `salesforce-triggers` points at the fingerprint table above the
   framework-document checklist, where the table sits.
 - The frameworkless trigger reference describes the per-context handler

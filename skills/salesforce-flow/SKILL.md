@@ -25,7 +25,7 @@ settings) rather than XML to copy-paste.
 |---|---|---|
 | Record-triggered flow | `<Object>_<TriggerMoment>_<Purpose>` | `Account_AfterSave_SyncBilling`, `Case_BeforeSave_Defaults` |
 | Other flow types (screen, autolaunched, subflow) | `<Domain>_<Purpose>` | `Onboarding_CollectConsents` |
-| Flow element (any type) | Verb-first label, Title Case with underscored words; Flow Builder derives the API name from the label | `Get_Related_Opportunities`, `Decision_Is_High_Priority` |
+| Flow element (any type) | Label starts with the element type (`Get`, `Create`, `Update`, `Delete`, `Decision`, `Assignment`, `Loop`, `Action`, `Subflow`, `Screen`), then the purpose, Title Case with underscored words; Flow Builder derives the API name from the label | `Get_Related_Opportunities`, `Decision_Is_High_Priority` |
 | Variable (scalar) | camelCase, `var` prefix | `varAccountId` |
 | Variable (collection) | camelCase, `col` prefix, plural noun | `colRelatedContacts` |
 | Loop variable | camelCase, `loop` prefix, singular noun matching its collection | `loopContact` (iterating `colRelatedContacts`) |
@@ -96,9 +96,11 @@ Sub-rules:
 
 ## Bulk-safe patterns
 
-A record-triggered flow runs once per triggering transaction against the
-**entire batch** of records in it (up to 200), never once per record —
-design every flow as if it always receives the maximum batch:
+A record-triggered flow starts one interview per record, and Salesforce
+groups the queries and DML of interviews that reach the same element —
+one operation for the **entire batch** (up to 200 records). The grouping
+stops at a Loop: an element inside it runs once per iteration in every
+interview. Design every flow as if it always receives the maximum batch:
 
 - **No Get Records, Update Records, or Delete Records inside a Loop
   element.** Query once before the loop (or not at all, using data

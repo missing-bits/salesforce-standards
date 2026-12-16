@@ -2,11 +2,13 @@
 
 Framework id `base-class`. One approach, two products: the original
 `kevinohara80/sfdc-trigger-framework` and its maintained fork
-`dschach/salesforce-trigger-framework`. Both are a `virtual` class
-`TriggerHandler` copied into the org or installed as a package; a
-handler extends it and overrides the context methods it needs. Every
-rule here is cited
+`dschach/salesforce-trigger-framework`. Both are a class
+`TriggerHandler` — `virtual` in the original, `abstract` in the fork —
+copied into the org or installed as a package; a handler extends it and
+overrides the context methods it needs. Every rule here is cited
 `(standard: salesforce-triggers, rule: trigger-base-class-<suffix>)`.
+Checked against the sources on 2026-12-16: the original's `master` and
+the fork's v2.2.2.
 
 ## Dispatch
 
@@ -87,12 +89,13 @@ Common to both products, all static on `TriggerHandler` unless noted:
 | `TriggerHandler.clearAllBypasses()` | clears every bypass |
 | `this.setMaxLoopCount(n)`, `this.clearMaxLoopCount()` | instance methods: cap how many times this handler's `run()` executes in one transaction |
 
-The fork adds `bypass(Type)` and `bypass(List<String>)` overloads,
-`bypassAll()` with `clearGlobalBypass()`, `setBypass(name, Boolean)`,
-`bypassList()` and `getLoopCount(name)`, and its `setMaxLoopCount`
-returns the handler so calls chain. The fork's README documents
-`TriggerHandler.setGlobalBypass()`, which its source does not define —
-the method is `bypassAll()`.
+The fork adds `Type`, `List<String>` and `Set<String>` overloads of
+`bypass` and `clearBypass`, `bypassAll()` with `clearGlobalBypass()`,
+`setBypass(name, Boolean)`, `bypassList()` and `getLoopCount(...)`. Its
+`setMaxLoopCount` returns the handler so calls chain, and counts each
+trigger operation separately; an overload takes the
+`System.TriggerOperation` to cap. A user holding the
+`BypassTriggerHandlers` custom permission bypasses every handler.
 
 **What happens when the loop count is exceeded** is where the two
 products part, and the difference sits in one private method of
@@ -101,7 +104,7 @@ products part, and the difference sits in one private method of
 | Product | Method | Behaviour |
 |---|---|---|
 | original | `addToLoopCount()` | throws `TriggerHandlerException('Maximum loop count of N reached in <handler>')`, and the DML fails |
-| fork | `incrementCheckLoopCount()` | returns without running the handler; the `throw` sits commented out inside that method, and the `System.debug` line fires only with `showDebug` on — by default nothing is logged |
+| fork | `incrementCheckLoopCount()` | returns without running the handler for that operation and throws nothing; one `System.debug` line at `WARN` level is the only trace |
 
 So `setMaxLoopCount(1)` is a recursion guard under the original and
 silences automation under the fork. The discriminator is read from
@@ -165,7 +168,7 @@ later in the same transaction.
 this standard)
 
 **The loop count is not the recursion logic.** Under the fork,
-`setMaxLoopCount` drops the handler's work without a signal, so
+`setMaxLoopCount` drops the handler's work without an exception, so
 re-entry is controlled by state — a static set of processed ids — and
 any `setMaxLoopCount` call carries a comment naming the silencing.
 Under the original, `setMaxLoopCount` is a legitimate guard, and a
@@ -179,10 +182,11 @@ standard)
 ## Gotchas
 
 - The handler name a bypass string must match is derived from the
-  class: the fork reads `toString()` (`getHandlerName()`) unless the
-  constructor passed `super('OrderTriggerHandler')`. Prefer the fork's
-  `bypass(OrderTriggerHandler.class)` overload where it exists — a Type
-  cannot be misspelt.
+  class through `toString()`. The fork skips that lookup when the
+  constructor passes the class, `super(OrderTriggerHandler.class)`; it
+  removed the `super('OrderTriggerHandler')` String constructor in 2.0.
+  Prefer the fork's `bypass(OrderTriggerHandler.class)` overload where
+  it exists — a Type cannot be misspelt.
 - The context methods are `protected virtual` in the base class;
   overriding them `public override` widens access and compiles under
   both products, and is the form the fork's README shows.
