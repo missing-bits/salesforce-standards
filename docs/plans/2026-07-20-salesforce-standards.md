@@ -1,5 +1,5 @@
 ---
-ticket: "#3"
+ticket: missing-bits/claude-plugins#3
 date: 2026-07-20
 status: implemented
 adversary: LGTM

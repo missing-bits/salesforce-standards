@@ -1,7 +1,8 @@
 # Metadata-driven trigger framework
 
 Framework id `metadata-driven`. The reference implementation is
-`mitchspano/apex-trigger-actions-framework`. One trigger per object
+`mitchspano/trigger-actions-framework`, checked against its `main`
+branch on 2026-12-16. One trigger per object
 calls `new MetadataTriggerHandler().run()`, and Custom Metadata records
 name the classes to run and their order — one
 `sObject_Trigger_Setting__mdt` record per object, one
@@ -107,7 +108,7 @@ triggerOld)` — the framework passes no map.
 | `TriggerBase.clearAllBypasses()` | clears every object bypass |
 | `MetadataTriggerHandler.bypass('OrderTriggerHandler')`, `clearBypass`, `isBypassed` | one action, by class name or `System.Type` |
 | `MetadataTriggerHandler.clearAllBypasses()` | clears every action bypass |
-| `Bypass_Execution__c` on either record type | disables the object or the action without a deployment of code |
+| `Bypass_Execution__c` on either metadata type | disables the object or the action without a deployment of code |
 | `Bypass_Permission__c`, `Required_Permission__c` | a custom permission whose holders skip the action, or without which it does not run |
 
 **Recursion.** No loop count exists here. The framework counts how
@@ -177,8 +178,8 @@ enables, and every class implementing one of the seven context
 interfaces — `BeforeInsert` through `AfterUndelete` — has a record. A
 stale name fails every DML on the object at runtime; an unregistered
 action never runs. A `TriggerAction.DmlFinalizer` implementer is
-selected as a handler by the signature but registered through a
-different record type, so this rule leaves it alone.
+selected as a handler by the signature but registered through its own
+metadata type, `DML_Finalizer__mdt`, so this rule leaves it alone.
 
 (id: `trigger-metadata-driven-action-registered`; severity: important;
 source: this standard)

@@ -27,6 +27,22 @@ Each skill ships `reference/` examples alongside its SKILL.md.
 standards; new UI is built in LWC unless the platform forces the
 legacy technology.
 
+## Install
+
+From the Missing Bits marketplace:
+
+```
+/plugin marketplace add missing-bits/claude-plugins
+/plugin install salesforce-standards@missing-bits
+```
+
+Straight from this repository, through its development marketplace:
+
+```
+/plugin marketplace add missing-bits/salesforce-standards
+/plugin install salesforce-standards@salesforce-standards-dev
+```
+
 ## Declaring the trigger framework
 
 A project declares which trigger framework governs its triggers with a

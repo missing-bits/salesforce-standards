@@ -42,7 +42,7 @@ system-context flow:
 | **Update_Opportunities_Billing_Snapshot** (or any DML/callout element) | Create/Update/Delete Records, Action | Its **Fault** connector (not the default connector) leads to the next element below |
 | **Assignment_Build_Error_Details** | Assignment | Populates `varErrorMessage` from `{!$Flow.FaultMessage}` plus context (flow name, triggering record Id) |
 | **Create_Flow_Error_Log** | Create Records | Creates one `Flow_Error_Log__c` record (or equivalent error-tracking object) carrying `varErrorMessage`, the flow's name, and the triggering record's Id — this is what makes the failure queryable after the fact, since a record-triggered flow has no user watching for a toast |
-| **Send_Error_Alert_Email** | Action (Send Email Alert) | Notifies the owning team's queue/distribution list when the failure needs prompt human attention — omit only for genuinely low-stakes automation where the error log alone is a sufficient response |
+| **Action_Send_Error_Alert_Email** | Action (Send Email Alert) | Notifies the owning team's queue/distribution list when the failure needs prompt human attention — omit only for genuinely low-stakes automation where the error log alone is a sufficient response |
 | **End** | End | Reached from the fault branch, distinct from the success-path End |
 
 Every DML/callout element in a flow connects its fault path into this

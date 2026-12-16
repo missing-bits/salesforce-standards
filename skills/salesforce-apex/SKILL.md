@@ -73,9 +73,9 @@ inspiration only, never a requirement — this standard)
   [reference/bulkification.md](reference/bulkification.md).
 
 (id: `apex-bulkification`; severity: important; source: Apex Developer
-Guide — "Bulk Apex Triggers"; PMD `OperationWithLimitsInLoop` — the
-current rule; older PMD versions expose the same finding as the
-now-deprecated `AvoidSoqlInLoops` / `AvoidDmlStatementsInLoops`)
+Guide — "Bulk Apex Triggers"; PMD `OperationWithLimitsInLoop`, which
+replaced PMD 6's `AvoidSoqlInLoops` / `AvoidDmlStatementsInLoops` when
+PMD 7.0.0 deleted them)
 
 Sub-rules:
 - SOQL/DML in a loop reachable from a trigger path (id:
@@ -94,7 +94,7 @@ Design to these per-transaction budgets (Apex Developer Guide —
 | DML statements | 150 | 150 |
 | Rows processed by DML | 10,000 | 10,000 |
 | CPU time | 10,000 ms | 60,000 ms |
-| Heap size | 6 MB | 12 MB |
+| Heap size | 10 MB | 25 MB |
 
 - Use the `Limits` class (`Limits.getQueries()` /
   `Limits.getLimitQueries()`, `Limits.getDmlStatements()` /

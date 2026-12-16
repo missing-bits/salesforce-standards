@@ -19,8 +19,9 @@ context — use a Platform Event or Apex trigger for after-delete needs).
 
 ## Element names
 
-Verb-first, Title Case with underscored words — Flow Builder derives the
-API name from the label automatically.
+The label starts with the element type, then names the purpose, Title
+Case with underscored words — Flow Builder derives the API name from the
+label automatically.
 
 | Element | Type | Example name |
 |---|---|---|
@@ -30,7 +31,7 @@ API name from the label automatically.
 | Loop | Iterate a collection | `Loop_Open_Opportunities` |
 | Update Records | DML | `Update_Opportunities_Billing_Snapshot` |
 | Create Records | DML (error logging) | `Create_Flow_Error_Log` |
-| Action | Callout/notification | `Send_Error_Alert_Email` |
+| Action | Callout/notification | `Action_Send_Error_Alert_Email` |
 
 A default, un-renamed label (`Get_Records_0`, `Assignment_1`,
 `Decision_1`) never ships — see `SKILL.md`'s naming section for why:

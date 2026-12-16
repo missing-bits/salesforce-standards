@@ -27,9 +27,9 @@ Apex methods an LWC calls (`@AuraEnabled`, `cacheable`).
   component, no feature-based sub-grouping layered on top, for
   consistency with the platform's own generators
   (`sf lightning generate component`).
-- **Naming**: the folder and the exported class are both **camelCase**
-  (`contactList`, `class ContactList`); markup usage is **kebab-case**
-  with the namespace prefix (`<c-contact-list>`).
+- **Naming**: the folder is **camelCase** (`contactList`) and the
+  exported class **PascalCase** (`class ContactList`); markup usage is
+  **kebab-case** with the namespace prefix (`<c-contact-list>`).
 - **One component, one responsibility.** E.g. a component rendering a
   list *and* owning a separate modal's full edit form is two
   responsibilities — split into a parent (list, selection) and a child

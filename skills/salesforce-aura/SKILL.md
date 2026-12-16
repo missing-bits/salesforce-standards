@@ -103,14 +103,13 @@ Sub-rules:
   `<aura:registerEvent>`, and have the containing component catch it the
   way a component event is actually caught: an attribute on the child's
   tag matching the registered event name (`<c:child
-  recordSaved="{!c.handleIt}"/>`), or the firing component handling its
-  own event directly. `<aura:handler>` is the application-event
-  mechanism (or a component self-handling its own registered event) —
-  it is not how a parent catches a child's component event. A component
-  event only reaches its direct container this way; an indirect ancestor
-  needs its own explicit attribute wiring on the intermediate component,
-  or that component re-firing its own event upward — it does not bubble
-  further on its own.
+  recordSaved="{!c.handleIt}"/>`), or an `<aura:handler>` whose `name`
+  matches the registered event (`<aura:handler name="recordSaved"
+  event="c:recordSaved" action="{!c.handleIt}"/>`). The attribute
+  reaches only the parent whose markup holds the tag. The handler also
+  reaches further up: the event bubbles to every component that owns the
+  firing one, while a container that receives it only through its body
+  needs `includeFacets="true"` on the handler.
 - **Application events only for genuine cross-tree needs.** Reach for
   an application event (`<aura:event type="APPLICATION">`, fired with
   `$A.get("e.c:EventName")`) only when there is no containment
@@ -171,7 +170,7 @@ had:
 
 - **Feature parity**: every `<aura:attribute>` has a corresponding `@api`
   property; every `aura:if`/CSS-toggle branch and every `aura:iteration`
-  has an equivalent `template if:true`/`for:each` block; anything
+  has an equivalent `template lwc:if`/`for:each` block; anything
   relying on Aura-only markup (`aura:method`, `aura:valueChange`-style
   reactivity nuances) has a named LWC equivalent picked before the
   rewrite starts, not discovered mid-way.

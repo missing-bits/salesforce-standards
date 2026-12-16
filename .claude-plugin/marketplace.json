@@ -1,0 +1,8 @@
+{
+  "name": "salesforce-standards-dev",
+  "owner": { "name": "Missing Bits" },
+  "description": "Development marketplace for the salesforce-standards plugin",
+  "plugins": [
+    { "name": "salesforce-standards", "source": "./", "description": "Salesforce coding standards for the sf CLI toolchain: area skills for Apex, Apex triggers, LWC, Flow, data and security model plus maintenance-first legacy UI, a code-review stack, a plan-review checklist, and a salesforce-toolchain rule" }
+  ]
+}

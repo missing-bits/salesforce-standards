@@ -16,7 +16,7 @@
  *
  * <template>
  *   <lightning-card title={cardTitle} icon-name="standard:contact">
- *     <template if:true={contacts.length}>
+ *     <template lwc:if={contacts.length}>
  *       <template for:each={contacts} for:item="contact">
  *         <div key={contact.Id} class="slds-p-around_small slds-grid"
  *              data-id={contact.Id} onclick={handleRowSelect}>
@@ -28,17 +28,15 @@
  *         </div>
  *       </template>
  *     </template>
- *     <template if:true={wireError}>
+ *     <template lwc:elseif={wireError}>
  *       <p class="slds-text-body_small slds-text-color_error">
  *         {labels.wireErrorMessage}
  *       </p>
  *     </template>
- *     <template if:false={contacts.length}>
- *       <template if:false={wireError}>
- *         <p class="slds-text-body_small slds-text-color_weak">
- *           {labels.noContactsFound}
- *         </p>
- *       </template>
+ *     <template lwc:else>
+ *       <p class="slds-text-body_small slds-text-color_weak">
+ *         {labels.noContactsFound}
+ *       </p>
  *     </template>
  *   </lightning-card>
  * </template>

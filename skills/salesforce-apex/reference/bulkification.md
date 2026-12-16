@@ -28,8 +28,8 @@ for (Order o : triggerNewOrders) {
 }
 ```
 
-(PMD `OperationWithLimitsInLoop` / the deprecated `AvoidSoqlInLoops`
-flags the "before" shape directly.)
+(PMD `OperationWithLimitsInLoop` flags the "before" shape directly; PMD 6
+called the rule `AvoidSoqlInLoops`.)
 
 ## apex-bulkification: DML in a loop → collected DML
 
@@ -52,8 +52,8 @@ for (Order o : activatedOrders) {
 insert fulfillmentTasks;
 ```
 
-(PMD `OperationWithLimitsInLoop` / the deprecated
-`AvoidDmlStatementsInLoops` flags the "before" shape directly.)
+(PMD `OperationWithLimitsInLoop` flags the "before" shape directly; PMD 6
+called the rule `AvoidDmlStatementsInLoops`.)
 
 ## apex-governor-limits: budget-aware chunking
 
