@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.7.1 — 2026-12-16
 
 - `salesforce-lwc` names the component folder camelCase and the
   exported class PascalCase; the rule had called both camelCase.
