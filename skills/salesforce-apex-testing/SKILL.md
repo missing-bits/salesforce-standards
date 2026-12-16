@@ -21,8 +21,9 @@ see `salesforce-lwc`.
   `OrderServiceTest` for `OrderService`).
 - **`@TestSetup`**: a single `static void` method building the data
   shared by every test method in the class, via `TestDataFactory`. It
-  runs once per test method in its own transaction — same rolled-back
-  snapshot each time, isolation per-method, setup cost paid once.
+  runs once per class, before any test method, in its own transaction;
+  each test method starts from that data, with the previous method's
+  changes rolled back — isolation per method, setup cost paid once.
 - **One behavior per test method.** A method name states the scenario
   and the expectation (e.g.
   `validateStatusTransitions_throwsWhenActivatingFromCancelled`) —

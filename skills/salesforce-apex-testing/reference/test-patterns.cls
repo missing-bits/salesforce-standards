@@ -19,8 +19,8 @@ private class OrderServiceTest {
 
     @TestSetup
     static void setupTestData() {
-        // Shared across every test method below; each method gets its own
-        // rolled-back copy of this data since @TestSetup runs once per method.
+        // Runs once, before the test methods below; each method starts from
+        // this data, with the previous method's changes rolled back.
         TestDataFactory.createAccounts(1);
     }
 

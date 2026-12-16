@@ -153,11 +153,10 @@ source: this standard)
   verbatim. The signature is a substring test, so
   `handle(TriggerOperation …)` — identical to the compiler — matches no
   signature and leaves the class unselected.
-- The shape this plugin shipped before `salesforce-triggers` existed —
-  static `handleBeforeInsert` methods and a trigger branching on
-  `Trigger.isBefore` — now earns two findings on the trigger,
-  `trigger-body-delegates` and, once the project resolves as
-  `frameworkless`, `trigger-frameworkless-entry-point`, and its handler
-  matches no signature. One fix clears all three: keep the methods, add
-  one `handle` entry point that switches on the operation and calls
-  them, and make the trigger call it.
+- A trigger that branches on `Trigger.isBefore` and calls static
+  per-context methods such as `handleBeforeInsert` earns two findings on
+  the trigger, `trigger-body-delegates` and, once the project resolves
+  as `frameworkless`, `trigger-frameworkless-entry-point`, and its
+  handler matches no signature. One fix clears all three: keep the
+  methods, add one `handle` entry point that switches on the operation
+  and calls them, and make the trigger call it.

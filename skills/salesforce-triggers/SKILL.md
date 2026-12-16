@@ -354,7 +354,7 @@ framework.
 4. **Test isolation** — how to call the handler without DML, and how to
    disable it in a test.
 5. **Fingerprint** — what identifies this framework in code: the row
-   the document contributes to the fingerprint table below. The
+   the document contributes to the fingerprint table above. The
    frameworkless answer is that nothing identifies it.
 
 A document may add framework-specific rules, tagged like any rule here

@@ -5,13 +5,14 @@ step — then a checklist for assessing an Aura-to-LWC conversion.
 
 ## Decision rule
 
-> Is the component that needs to react the direct container of the
+> Is the component that needs to react an owner or container of the
 > component that fires the event, inside the same containment tree?
 >
-> - **Yes** → component event. It reaches only that direct container —
->   an indirect ancestor needs its own attribute wiring on the
->   intermediate component, or a re-fire, since it doesn't bubble further
->   on its own.
+> - **Yes** → component event. The direct parent catches it with an
+>   attribute on the child's tag; a component further up catches it with
+>   `<aura:handler name="..." event="...">`, because the event bubbles to
+>   every owner. A container that receives the child only through its
+>   body adds `includeFacets="true"` to that handler.
 > - **No** (siblings, unrelated parts of the page, no containment
 >   relationship to exploit) → application event, and only then. Every
 >   handler anywhere in the app receives it, so this is the wider,
@@ -81,9 +82,10 @@ saved record or the form component's internal state.
 ```
 
 The handler is wired as an attribute on the child tag
-(`recordSaved="{!c.handleRecordSaved}"`) — this only works because the
-parent directly contains the child; there is no separate subscribe step
-the way an application event needs.
+(`recordSaved="{!c.handleRecordSaved}"`), which works because the
+parent's markup holds the child. A component further up the tree
+declares `<aura:handler name="recordSaved" event="c:recordSaved"
+action="{!c.handleRecordSaved}"/>` instead.
 
 ## Application event: registration, firing, handling
 
@@ -158,8 +160,8 @@ found after.
       property of an equivalent type; any attribute with a `default`
       value carries that default into the LWC property.
 - [ ] **Conditional markup**: every `aura:if` branch and every
-      CSS-class-toggle branch has an equivalent `template if:true`/
-      `if:false` (or a computed CSS-class getter) in the LWC template.
+      CSS-class-toggle branch has an equivalent `template lwc:if`/
+      `lwc:else` (or a computed CSS-class getter) in the LWC template.
 - [ ] **Iteration**: every `aura:iteration` has an equivalent `for:each`
       (or `iterator:it`) with a `key` attribute on the repeated element.
 - [ ] **Component events**: each one has an identified `CustomEvent`

@@ -2,6 +2,25 @@
 
 Released versions of this plugin, newest first.
 
+## Unreleased
+
+- `salesforce-lwc` names the component folder camelCase and the
+  exported class PascalCase; the rule had called both camelCase.
+- `salesforce-apex-testing` states that `@TestSetup` runs once per
+  class, before any test method, and that each method's changes roll
+  back before the next; the rule had said it runs once per method.
+- `salesforce-aura` lets an owner further up catch a component event
+  with `<aura:handler name="...">`, since the event bubbles to every
+  owner, and a body container catch it with `includeFacets="true"`;
+  the rule had said the event stops at the direct container.
+- Conditional markup in `salesforce-lwc` and the Aura-to-LWC checklist
+  uses `lwc:if`/`lwc:elseif`/`lwc:else` instead of the legacy
+  `if:true`/`if:false`.
+- `salesforce-triggers` points at the fingerprint table above the
+  framework-document checklist, where the table sits.
+- The frameworkless trigger reference describes the per-context handler
+  shape by what it is, without the plugin's past versions.
+
 ## 0.7.0 — 2026-12-03
 
 - `salesforce-code-review` counts one violation matched by two rules as
