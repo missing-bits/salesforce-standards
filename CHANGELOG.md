@@ -30,6 +30,12 @@ Released versions of this plugin, newest first.
   `super(Handler.class)` in place of the removed String constructor.
 - The metadata-driven framework document names the repository's current
   location, `mitchspano/trigger-actions-framework`.
+- The `salesforce-triggers` fingerprint for TDTM also matches handlers
+  extending `TDTM_Runnable`, the shape a subscriber repository holds,
+  since NPSP's own triggers ship inside its managed package.
+- `salesforce-apex` cites `OperationWithLimitsInLoop` as the PMD rule
+  that replaced `AvoidSoqlInLoops` and `AvoidDmlStatementsInLoops`, which
+  PMD 7.0.0 deleted; the skill had called them deprecated.
 - The permission-set decomposition example `CaseEscalation` becomes
   `Case_Escalate`, matching the `<Object|Area>_<Capability>` rule.
 - `salesforce-triggers` points at the fingerprint table above the

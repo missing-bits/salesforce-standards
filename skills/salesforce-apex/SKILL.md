@@ -73,9 +73,9 @@ inspiration only, never a requirement — this standard)
   [reference/bulkification.md](reference/bulkification.md).
 
 (id: `apex-bulkification`; severity: important; source: Apex Developer
-Guide — "Bulk Apex Triggers"; PMD `OperationWithLimitsInLoop` — the
-current rule; older PMD versions expose the same finding as the
-now-deprecated `AvoidSoqlInLoops` / `AvoidDmlStatementsInLoops`)
+Guide — "Bulk Apex Triggers"; PMD `OperationWithLimitsInLoop`, which
+replaced PMD 6's `AvoidSoqlInLoops` / `AvoidDmlStatementsInLoops` when
+PMD 7.0.0 deleted them)
 
 Sub-rules:
 - SOQL/DML in a loop reachable from a trigger path (id:

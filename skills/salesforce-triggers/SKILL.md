@@ -243,7 +243,7 @@ one framework per path. The fix is an edit, not an answer.
 | base-class | `extends TriggerHandler` with `new X().run()` |
 | metadata-driven | `new MetadataTriggerHandler().run()` with `Trigger_Action__mdt` and `sObject_Trigger_Setting__mdt` records |
 | fflib | `fflib_SObjectDomain.triggerHandler(` in the trigger body |
-| TDTM | `TDTM_Config_API.run(` |
+| TDTM | `extends TDTM_Runnable` in a class header, or `TDTM_Config_API.run(` in a trigger body |
 | dispatcher | `TriggerDispatcher.Run(`, or a handler implementing an interface with `IsDisabled()` |
 | frameworkless | no pattern is not a fingerprint — go to step (c) |
 
@@ -252,10 +252,9 @@ token's kind takes: `ns.` before a class name, `ns__` before an object
 or Custom Metadata API name. Only the first three rows carry shipped
 ids; `fflib`, `TDTM` and `dispatcher` are recognition labels naming what
 was found, and a label becomes an id only when a declaration carries
-it. The TDTM row is unverified against a real NPSP org: the pattern may
-sit inside the package's own triggers under a vendor path, and the
-subscriber-side signal may be `extends npsp.TDTM_Runnable`. A miss there
-drops to step (c) and asks.
+it. NPSP's own triggers call `TDTM_Config_API.run(` and ship inside the
+managed package, so a subscriber repository usually shows TDTM only as
+handlers extending `npsp.TDTM_Runnable`.
 
 The base-class document separates two frameworks identical in the
 trigger body and different in error semantics; its discriminator is a
